@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Under Maintenance</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f9;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #263238;
+        }
+
+        .maintenance-container {
+            max-width: 550px;
+            width: 100%;
+            background: #ffffff;
+            padding: 55px 35px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 8px 35px rgba(0, 0, 0, 0.06);
+        }
+
+        .icon {
+            font-size: 65px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 18px;
+            color: #1e293b;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #64748b;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 20px;
+            background: #fff7ed;
+            color: #c2410c;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .footer {
+            margin-top: 35px;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 480px) {
+            .maintenance-container {
+                padding: 40px 22px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="maintenance-container">
+
+        <div class="icon">🛠️</div>
+
+        <h1>We'll Be Back Soon!</h1>
+
+        <p>
+            Our website is currently undergoing scheduled maintenance
+            to improve your experience.
+        </p>
+
+        <p style="margin-top: 12px;">
+            We apologise for any inconvenience and appreciate your patience.
+        </p>
+
+        <div class="status">
+            Website Under Maintenance
+        </div>
+
+        <div class="footer">
+            &copy; <span id="year"></span>. All Rights Reserved.
+        </div>
+
+    </div>
+
+    <script>
+        document.getElementById('year').textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>
