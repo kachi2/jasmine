@@ -4,11 +4,11 @@
 
 @push('styles')
     @include('frontend.partials.styles')
-    <link href="{{ asset('/assets/css/home.css') }}" rel="stylesheet"/>
+    <link href="{{ \App\Support\VersionedAsset::url('assets/css/home.css') }}" rel="stylesheet"/>
 @endpush
 
 @push('scripts')
-    <script src="{{ asset('/assets/js/home.js') }}"></script>
+    <script src="{{ \App\Support\VersionedAsset::url('assets/js/home.js') }}"></script>
 @endpush
 
 @section('contents')

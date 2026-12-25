@@ -4,8 +4,8 @@
 
 @push('styles')
     @include('frontend.partials.styles')
-    <link href="{{ asset('/assets/css/page.css') }}" rel="stylesheet"/>
-    <link href="{{ asset('/assets/css/form.css') }}" rel="stylesheet"/>
+    <link href="{{ \App\Support\VersionedAsset::url('assets/css/page.css') }}" rel="stylesheet"/>
+    <link href="{{ \App\Support\VersionedAsset::url('assets/css/form.css') }}" rel="stylesheet"/>
 @endpush
 
 @section('contents')

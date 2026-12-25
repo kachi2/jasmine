@@ -26,7 +26,7 @@
     <link href="{{asset('/assets/css/font-awesome.min.css')}}" rel="stylesheet"/>
     <link href="{{asset('/assets/css/bootstrap.min.css')}}" rel="stylesheet"/>
     <!--== Main Style CSS ==-->
-    <link href="{{asset('/assets/css/style.css')}}" rel="stylesheet"/>
+    <link href="{{ \App\Support\VersionedAsset::url('assets/css/style.css') }}" rel="stylesheet"/>
     @stack('styles')
 
     <!--[if lt IE 9]>

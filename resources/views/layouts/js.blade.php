@@ -19,7 +19,7 @@
 <script src="{{asset('/assets/js/plugins/tippy.all.min.js')}}"></script>
 <script src="{{asset('/assets/js/plugins/waypoints.min.js')}}"></script>
 <!--=== Active Js ===-->
-<script src="{{asset('/assets/js/active.js')}}"></script>
+<script src="{{ \App\Support\VersionedAsset::url('assets/js/active.js') }}"></script>
 
 <!-- REVOLUTION JS FILES -->
 <script src="{{asset('/assets/js/revslider/jquery.themepunch.tools.min.js')}}"></script>
