@@ -8,9 +8,9 @@
 .fm label { display: block; margin: 0; font-weight: 600; color: var(--ink); }
 .fm label small { font-size: .9rem; font-weight: 400; color: var(--muted); }
 
-.fm input:not([type=checkbox]):not([type=radio]):not([type=hidden]), .fm textarea { display: block; width: 100%; min-height: 54px; margin-top: 8px; padding: 13px 16px; border: 1px solid #a9b8a5; border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-weight: 400; transition: border-color .2s, box-shadow .2s; }
+.fm input:not([type=checkbox]):not([type=radio]):not([type=hidden]), .fm textarea { display: block; width: 100%; min-height: 54px; margin-top: 8px; padding: 13px 16px; border: 1px solid #abb392; border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-weight: 400; transition: border-color .2s, box-shadow .2s; }
 .fm textarea { line-height: 1.6; }
-.fm input:not([type=checkbox]):focus, .fm textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(47, 111, 62, .2); outline: 0; }
+.fm input:not([type=checkbox]):focus, .fm textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(94, 112, 49, .25); outline: 0; }
 
 /* File upload */
 .fm input[type=file] { padding: 10px; }
@@ -18,7 +18,7 @@
 
 /* Single choice */
 .fm-options { display: grid; gap: 12px; }
-.fm .fm-option { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border: 2px solid #d5e3cf; border-radius: 14px; cursor: pointer; transition: border-color .2s, background-color .2s; }
+.fm .fm-option { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border: 2px solid #dde3c8; border-radius: 14px; cursor: pointer; transition: border-color .2s, background-color .2s; }
 .fm-option input { width: 20px; height: 20px; margin: 0; accent-color: var(--deep); }
 .fm .fm-option:hover { border-color: var(--green); }
 .fm .fm-option:has(:checked) { border-color: var(--deep); background: var(--tint); }
@@ -26,7 +26,7 @@
 
 /* Service tiles */
 .fm-services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.fm .fm-service { position: relative; overflow: hidden; border: 2px solid #d5e3cf; border-radius: 16px; background: #fff; cursor: pointer; transition: border-color .2s, background-color .2s; }
+.fm .fm-service { position: relative; overflow: hidden; border: 2px solid #dde3c8; border-radius: 16px; background: #fff; cursor: pointer; transition: border-color .2s, background-color .2s; }
 .fm-service img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .fm-service span { display: block; padding: 14px 16px; line-height: 1.35; }
 .fm-service input { appearance: none; position: absolute; top: 12px; right: 12px; width: 28px; height: 28px; margin: 0; border: 2px solid var(--deep); border-radius: 8px; background: #fff; cursor: pointer; }
