@@ -36,6 +36,14 @@ class ClientJob extends Model
         return $this->hasMany(AppliedJob::class, 'client_jobs_id', 'id');
     }
 
+    /**
+     * The "Join our Team" button needs this entry, so it cannot be deleted.
+     */
+    public function isJoinTeam(): bool
+    {
+        return $this->id === self::JOIN_TEAM_ID;
+    }
+
     protected function slugSource(): string
     {
         return 'title';

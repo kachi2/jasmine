@@ -56,4 +56,9 @@ class ClientJobRepository extends EloquentRepository implements ClientJobReposit
     {
         $job->update(['applicants' => $job->applicants + 1]);
     }
+
+    public function recountApplicants(ClientJob $job): void
+    {
+        $job->update(['applicants' => $job->jobsApplied()->count()]);
+    }
 }

@@ -27,7 +27,9 @@
                                     @else
                                     <x-admin.action :action="route('admin.JobsActivate', $job->id)" confirm="Are you sure?" class="dropdown-item">Activate</x-admin.action>
                                     @endif
-                                    <x-admin.action :action="route('admin.JobsDelete', $job->id)" method="DELETE" confirm="Are you sure?" class="dropdown-item text-danger">Delete</x-admin.action>
+                                    @unless ($job->isJoinTeam() || $job->jobs_applied_count)
+                                    <x-admin.action :action="route('admin.JobsDelete', $job->id)" method="DELETE" confirm="Delete this job? This cannot be undone." class="dropdown-item text-danger">Delete</x-admin.action>
+                                    @endunless
                                 </div>
                             </div>
                         </div>

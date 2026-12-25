@@ -25,4 +25,9 @@ class AppliedJobRepository extends EloquentRepository implements AppliedJobRepos
     {
         return $this->query()->where(['email' => $email, 'client_jobs_id' => $jobId])->exists();
     }
+
+    public function usesCv(string $fileName): bool
+    {
+        return $this->query()->where('cv', $fileName)->exists();
+    }
 }

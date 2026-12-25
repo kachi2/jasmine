@@ -7,6 +7,7 @@ use App\Enums\Status;
 use App\Repositories\Contracts\AppliedJobRepositoryInterface;
 use App\Repositories\Contracts\ClientJobRepositoryInterface;
 use App\Repositories\Contracts\IndustryRepositoryInterface;
+use App\Services\JobApplicationService;
 use App\Services\JobService;
 use Exception;
 use Illuminate\Http\RedirectResponse;
@@ -20,12 +21,13 @@ class JobsController extends Controller
         private IndustryRepositoryInterface $industries,
         private AppliedJobRepositoryInterface $applications,
         private JobService $jobService,
+        private JobApplicationService $applicationService,
     ) {}
 
     public function index(): View
     {
         return view('admin.jobs.index', [
-            'jobs' => $this->jobs->latest(),
+            'jobs' => $this->jobs->latest()->loadCount('jobsApplied'),
             'bheading' => 'Manage Jobs',
             'breadcrumb' => 'Post Jobs',
         ]);
@@ -80,14 +82,20 @@ class JobsController extends Controller
     {
         $job = $this->jobs->findOrFail($id);
 
-        if ($job->applicants) {
+        if ($job->isJoinTeam()) {
+            $this->flash(AlertType::Error, 'This entry is used by the "Join our Team" button and cannot be deleted');
+
+            return back();
+        }
+
+        if ($job->jobsApplied()->exists()) {
             $this->flash(AlertType::Error, 'You cannot delete this job, Candidates already applied');
 
             return back();
         }
 
         $this->jobs->delete($job->id);
-        $this->flash(AlertType::Error, 'Page Deleted successfully');
+        $this->flash(AlertType::Success, 'Job deleted successfully');
 
         return back();
     }
@@ -115,5 +123,13 @@ class JobsController extends Controller
             'bheading' => 'Manage Jobs',
             'breadcrumb' => 'Applicants',
         ]);
+    }
+
+    public function applicantDelete(string $id): RedirectResponse
+    {
+        $this->applicationService->delete($this->applications->findOrFail($id));
+        $this->flash(AlertType::Success, 'Applicant deleted successfully');
+
+        return back();
     }
 }

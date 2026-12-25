@@ -34,4 +34,9 @@ interface ClientJobRepositoryInterface extends FindsBySlug, RepositoryInterface,
     public function recordView(ClientJob $job): void;
 
     public function recordApplicant(ClientJob $job): void;
+
+    /**
+     * Set the applicant counter to the number of applications that exist.
+     */
+    public function recountApplicants(ClientJob $job): void;
 }

@@ -14,4 +14,10 @@ interface AppliedJobRepositoryInterface extends RepositoryInterface
     public function forJob(int|string $jobId): Collection;
 
     public function hasApplied(string $email, int $jobId): bool;
+
+    /**
+     * Whether any application still uses this CV file. Two applicants can share one,
+     * because CVs are saved under the name they were uploaded with.
+     */
+    public function usesCv(string $fileName): bool;
 }
