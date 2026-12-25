@@ -11,7 +11,7 @@
             <div class="hm-head"><h2>Open roles</h2></div>
             <div class="pg-jobs">
                 @forelse ($jobs as $job)
-                    <article class="pg-job">
+                    <article @class(['pg-job', 'pg-job--closed' => $job->isExpired()])>
                         <div>
                             <h3><a href="{{ route('job-details', $job->slug) }}">{{ $job->title }}</a></h3>
                             @if ($job->company)
@@ -19,7 +19,11 @@
                             @endif
                             @include('frontend.partials.job-facts')
                         </div>
-                        <span class="hm-btn hm-btn--deep" aria-hidden="true">View and apply</span>
+                        @if ($job->isExpired())
+                            @include('frontend.partials.job-closed')
+                        @else
+                            <span class="hm-btn hm-btn--deep" aria-hidden="true">View and apply</span>
+                        @endif
                     </article>
                 @empty
                     <p>There are no open roles right now. You can still send us your CV below.</p>

@@ -31,7 +31,7 @@ class ClientJobController extends Controller
 
         return view('frontend.jobs_details', [
             'job' => $job,
-            'jobs' => $this->jobs->openings()->except($job->id),
+            'jobs' => $this->jobs->openings()->except($job->id)->reject->isExpired(),
             'breadcrums' => $this->menus->findBySlug(MenuSlug::Jobs),
         ]);
     }

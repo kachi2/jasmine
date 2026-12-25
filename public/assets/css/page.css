@@ -65,6 +65,10 @@
 .pg-job h3 a:focus-visible { outline: 0; }
 .pg-job h3 a:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 3px; }
 .hm .pg-job p { margin: 6px 0 14px; }
+.pg-job--closed { background: #f6f7f5; }
+.hm .pg-job--closed h3 a { color: var(--muted); }
+.hm .pg-closed, .hm .pg-job .pg-closed { flex: none; margin: 0; padding: 12px 20px; border-radius: 99px; background: #fbe9e7; color: #9b2c1f; font-weight: 600; line-height: 1.4; text-align: center; }
+.pg-closed i { margin-right: 8px; }
 .pg-apply { margin-top: 64px; padding-top: 56px; border-top: 1px solid #d5e3cf; scroll-margin-top: 100px; }
 
 /* FAQ */

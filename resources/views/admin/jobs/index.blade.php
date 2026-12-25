@@ -13,6 +13,9 @@
                               @else 
                               <span class="badge badge-secondary ml-2">Inactive</span>
                               @endif
+                              @if ($job->isExpired())
+                              <span class="badge badge-danger ml-2">Expired</span>
+                              @endif
                             </h5>
                             <div class="dropdown ml-auto">
                                 <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -26,6 +29,11 @@
 
                                     @else
                                     <x-admin.action :action="route('admin.JobsActivate', $job->id)" confirm="Are you sure?" class="dropdown-item">Activate</x-admin.action>
+                                    @endif
+                                    @if ($job->isExpired())
+                                    <x-admin.action :action="route('admin.JobsReopen', $job->id)" confirm="Accept applications for this job again?" class="dropdown-item">Reopen</x-admin.action>
+                                    @elseif (! $job->isJoinTeam())
+                                    <x-admin.action :action="route('admin.JobsExpire', $job->id)" confirm="Mark this job as expired? It stays on the website but nobody can apply." class="dropdown-item">Mark as Expired</x-admin.action>
                                     @endif
                                     @unless ($job->isJoinTeam() || $job->jobs_applied_count)
                                     <x-admin.action :action="route('admin.JobsDelete', $job->id)" method="DELETE" confirm="Delete this job? This cannot be undone." class="dropdown-item text-danger">Delete</x-admin.action>

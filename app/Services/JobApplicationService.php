@@ -31,6 +31,10 @@ class JobApplicationService
      */
     public function submit(ClientJob $job, array $applicant, UploadedFile $cv, string $subject, string $jobInfo): void
     {
+        if ($job->isExpired()) {
+            throw ApplicationRejectedException::jobExpired();
+        }
+
         if ($this->applications->hasApplied($applicant['email'], $job->id)) {
             throw ApplicationRejectedException::alreadyApplied();
         }

@@ -22,7 +22,9 @@ class ClientJobRepository extends EloquentRepository implements ClientJobReposit
 
     public function openings(): Collection
     {
-        return $this->activeQuery()->whereKeyNot(ClientJob::JOIN_TEAM_ID)->latest()->get();
+        return $this->activeQuery()->whereKeyNot(ClientJob::JOIN_TEAM_ID)->latest()->get()
+            ->sortBy(fn (ClientJob $job) => $job->isExpired())
+            ->values();
     }
 
     public function exceptTitled(string $title): Collection
@@ -45,6 +47,11 @@ class ClientJobRepository extends EloquentRepository implements ClientJobReposit
         return ($activeOnly ? $this->activeQuery() : $this->query())
             ->where('industries_id', $industryId)
             ->exists();
+    }
+
+    public function setExpired(ClientJob $job, bool $expired): void
+    {
+        $job->update(['expired_at' => $expired ? now() : null]);
     }
 
     public function recordView(ClientJob $job): void

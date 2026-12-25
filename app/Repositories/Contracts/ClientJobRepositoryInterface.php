@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Collection;
 interface ClientJobRepositoryInterface extends FindsBySlug, RepositoryInterface, TogglesStatus
 {
     /**
-     * Active jobs, without the general "Join our Team" entry.
+     * Active jobs, without the general "Join our Team" entry. Expired jobs come last.
      *
      * @return Collection<int, ClientJob>
      */
@@ -30,6 +30,8 @@ interface ClientJobRepositoryInterface extends FindsBySlug, RepositoryInterface,
     public function inIndustry(int|string $industryId): Collection;
 
     public function existsInIndustry(int|string $industryId, bool $activeOnly = false): bool;
+
+    public function setExpired(ClientJob $job, bool $expired): void;
 
     public function recordView(ClientJob $job): void;
 

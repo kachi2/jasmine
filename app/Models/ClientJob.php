@@ -22,9 +22,11 @@ class ClientJob extends Model
     protected $table = 'client_jobs';
 
     protected $fillable = [
-        'title', 'logo', 'industries_id', 'views', 'applicants', 'location', 'deadline', 'salary_range', 'job_details', 'company', 'job_type', 'status',
+        'title', 'logo', 'industries_id', 'views', 'applicants', 'location', 'deadline', 'salary_range', 'job_details', 'company', 'job_type', 'status', 'expired_at',
 
     ];
+
+    protected $casts = ['expired_at' => 'datetime'];
 
     public function industry(): BelongsTo
     {
@@ -42,6 +44,14 @@ class ClientJob extends Model
     public function isJoinTeam(): bool
     {
         return $this->id === self::JOIN_TEAM_ID;
+    }
+
+    /**
+     * Expired jobs stay on the website but take no more applications.
+     */
+    public function isExpired(): bool
+    {
+        return $this->expired_at !== null;
     }
 
     protected function slugSource(): string

@@ -116,6 +116,30 @@ class JobsController extends Controller
         return back();
     }
 
+    public function jobsExpire(string $id): RedirectResponse
+    {
+        $job = $this->jobs->findOrFail($id);
+
+        if ($job->isJoinTeam()) {
+            $this->flash(AlertType::Error, 'This entry is used by the "Join our Team" button and cannot expire');
+
+            return back();
+        }
+
+        $this->jobs->setExpired($job, true);
+        $this->flash(AlertType::Success, 'Job marked as expired');
+
+        return back();
+    }
+
+    public function jobsReopen(string $id): RedirectResponse
+    {
+        $this->jobs->setExpired($this->jobs->findOrFail($id), false);
+        $this->flash(AlertType::Success, 'Job reopened for applications');
+
+        return back();
+    }
+
     public function jobsApplied(string $id): View
     {
         return view('admin.jobs.applicants', [

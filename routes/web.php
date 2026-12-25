@@ -85,6 +85,8 @@ Route::middleware(['check2fa', 'auth'])->group(function(){
         Route::delete('/wensite/jobs/delete/{id}', 'jobsDelete')->name('JobsDelete');
         Route::patch('/website/jobs/activate/{id}', 'jobsActivate')->name('JobsActivate');
         Route::patch('/webiste/jobs/diabled/{id}', 'jobsDisable')->name('JobsDisable');
+        Route::patch('/website/jobs/expire/{id}', 'jobsExpire')->name('JobsExpire');
+        Route::patch('/website/jobs/reopen/{id}', 'jobsReopen')->name('JobsReopen');
         Route::get('/webiste/jobs/applied/{id}', 'jobsApplied')->name('JobsApplied');
         Route::delete('/website/jobs/applicants/delete/{id}', 'applicantDelete')->name('ApplicantDelete');
         Route::get('/webiste/jobs/download/{id}', 'downloadCV')->name('DownloadCV');
