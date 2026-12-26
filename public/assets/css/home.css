@@ -1,30 +1,17 @@
 /* Home page. Shared styles are in modern.css */
 
-/* Hero */
-.hm-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); background: var(--deep); color: #fff; }
-.hm-hero__text { display: flex; flex-direction: column; justify-content: center; gap: 24px; padding: 64px clamp(32px, 5vw, 80px) 64px var(--gutter); }
-.hm-hero__text p { font-size: 1.2rem; color: #f3f6e8; }
-.hm-hero__text .hm-actions { margin-top: 12px; }
-.hm-hero__slides { position: relative; height: clamp(480px, 68vh, 680px); overflow: hidden; border-bottom-left-radius: 96px; }
-.hm-hero__slides .slick-list, .hm-hero__slides .slick-track, .hm-hero__slides .slick-slide > div { height: 100%; }
-.hm-slide { position: relative; height: 100%; }
-.hm-slide:not(.slick-slide) ~ .hm-slide:not(.slick-slide) { display: none; }
-.hm-slide img { width: 100%; height: 100%; object-fit: cover; }
-.hm-slide__link { position: absolute; right: 32px; bottom: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; max-width: calc(100% - 64px); padding: 14px 24px; border-radius: 99px; background: var(--deep); color: #fff; font-weight: 600; }
-.hm-slide__link:hover { background: var(--accent); color: var(--ink); }
-.hm .hm-hero .slick-dots { position: absolute; left: 88px; bottom: 44px; z-index: 2; display: flex !important; margin: 0; padding: 0; list-style: none; }
-.hm .hm-hero .slick-dots li { width: 28px; height: 28px; margin: 0; background: none; line-height: 0; }
-.hm .hm-hero .slick-dots button { position: relative; display: block; width: 28px; height: 28px; padding: 0; border: 0; background: none; font-size: 0; }
-.hm-hero .slick-dots button::before { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); }
-.hm-hero .slick-dots .slick-active button::before { background: var(--accent); }
+/* Slider: layout and animation come from the Revolution Slider theme files */
+.hm-slide__title { color: #fff; text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000; }
+.hm-slide__text { color: #fff; font-size: 24px; text-shadow: -1px -1px 0 #424141, 1px -1px 0 #3a3939, -1px 1px 0 #464545, 1px 1px 0 #3b3939; }
+.hm .hm-slide__link { color: #fff; }
 
 /* About */
 .hm-about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px clamp(48px, 8vw, 120px); align-items: center; }
 .hm-about .hm-btn { margin-top: 32px; }
 .hm .hm-divisions { list-style: none; }
-.hm-divisions li { padding-block: 28px; border-top: 1px solid #cdd6ac; }
-.hm-divisions li:last-child { border-bottom: 1px solid #cdd6ac; }
-.hm-divisions h3 { margin-bottom: 6px; color: var(--deep); font-size: 1.35rem; }
+.hm-divisions li { padding-block: 25px; border-top: 1px solid var(--line); }
+.hm-divisions li:last-child { border-bottom: 1px solid var(--line); }
+.hm-divisions h3 { margin-bottom: 5px; }
 
 /* Testimonials */
 .hm-arrows { display: flex; gap: 10px; }
@@ -35,25 +22,18 @@
 .hm-quotes .slick-track { display: flex; margin-left: 0; }
 .hm-quotes .slick-slide { height: auto; padding-inline: 12px; }
 .hm-quotes .slick-slide > div { height: 100%; }
-.hm .hm-quote { display: flex !important; /* Slick sets display inline */ height: 100%; flex-direction: column; align-items: flex-start; padding: 32px; border-radius: var(--radius); background: #fff; color: var(--ink); }
-.hm-quote blockquote { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 7; border: 0; background: none; font-family: inherit; font-size: 1.05rem; font-weight: 400; color: var(--ink); line-height: 1.65; }
+.hm .hm-quote { display: flex !important; /* Slick sets display inline */ height: 100%; flex-direction: column; align-items: flex-start; padding: 25px 30px; border-radius: var(--radius); background: #fff; color: var(--ink); }
+.hm-quote blockquote { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 7; border: 0; background: none; font-family: inherit; font-size: 16px; font-weight: 400; color: var(--muted); line-height: 1.6; }
 .hm-quote blockquote::before, .hm-quote blockquote::after { display: none; }
 .hm-quote.is-open blockquote { display: block; }
-.hm-quote__more { min-height: 44px; padding: 0; border: 0; background: none; color: var(--green); font-weight: 600; }
+.hm-quote__more { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font-weight: 600; }
 .hm-quote__more:hover { text-decoration: underline; }
-.hm-quote figcaption { margin-top: auto; padding-top: 24px; font-weight: 700; }
+.hm-quote figcaption { margin-top: auto; padding-top: 20px; font-size: 18px; font-weight: 600; }
 
 @media (max-width: 991px) {
-    .hm-hero { grid-template-columns: minmax(0, 1fr); }
-    .hm-hero__text { padding: 56px 20px; }
-    .hm-hero__slides { height: clamp(300px, 60vw, 480px); border-radius: 0; }
-    .hm .hm-hero .slick-dots { left: 20px; bottom: 28px; }
-    .hm-slide__link { right: 20px; bottom: 20px; max-width: calc(100% - 180px); }
     .hm-about { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 700px) {
     .hm .hm-quote { padding: 24px; }
-    .hm-hero .hm-btn { width: 100%; }
-    .hm-hero .hm-actions { width: 100%; }
 }

@@ -4,81 +4,78 @@
 .pg-hero { background: var(--deep); color: #fff; }
 .pg-hero__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 40px clamp(40px, 6vw, 96px); align-items: center; padding-block: clamp(48px, 6vw, 88px); }
 .pg-hero__inner > div:only-child { grid-column: 1 / -1; }
-.hm .pg-hero p { max-width: 46ch; margin-top: 20px; font-size: 1.2rem; color: #f3f6e8; }
+.hm .pg-hero p { max-width: 46ch; margin-top: 14px; font-size: 18px; color: #ddd; }
 .pg-hero img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius) var(--radius) var(--radius) 96px; background: #fff; }
-.pg-crumbs { display: flex; flex-wrap: wrap; margin-bottom: 24px; color: #f3f6e8; }
+.pg-crumbs { display: flex; flex-wrap: wrap; margin-bottom: 24px; color: #ddd; }
 .pg-crumbs a { color: #fff; }
 .pg-crumbs a:hover { color: var(--accent); }
-.pg-crumbs a::after { content: '/'; margin-inline: 10px; color: var(--leaf); }
+.pg-crumbs a::after { content: '/'; margin-inline: 10px; color: #ccc; }
 
 /* Text written in the admin area */
 .pg-body { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 56px clamp(48px, 7vw, 112px); align-items: start; }
-.hm .pg-text { font-size: 1.0625rem; line-height: 1.75; color: var(--muted); }
-.hm .pg-text p { max-width: 68ch; margin-bottom: 18px; font-size: inherit; line-height: inherit; }
-.hm .pg-text--lead > p:first-child { font-size: 1.6rem; line-height: 1.3; letter-spacing: -.01em; }
-.hm .pg-text p:has(+ ul), .hm .pg-text p:has(+ ol) { margin: 44px 0 16px; font-size: 1.4rem; line-height: 1.3; }
+.hm .pg-text { font-size: 16px; line-height: 1.6; color: var(--muted); }
+.hm .pg-text p { max-width: 75ch; margin-bottom: 5px; font-size: inherit; line-height: inherit; }
+.hm .pg-text--lead > p:first-child { font-size: 20px; line-height: 1.6; }
+.hm .pg-text p:has(+ ul), .hm .pg-text p:has(+ ol) { margin: 25px 0 5px; font-size: 20px; line-height: 1.3; }
 .pg-text strong { color: var(--ink); font-weight: 700; }
-.hm .pg-text ul, .hm .pg-text ol { margin: 0 0 18px; padding: 0; list-style: none; }
-.hm .pg-text li { position: relative; padding: 16px 0 16px 48px; border-top: 1px solid #dde3c8; }
-.hm .pg-text li:last-child { border-bottom: 1px solid #dde3c8; }
-.pg-text ul > li::before { content: '\f00c'; position: absolute; left: 4px; font-family: FontAwesome; color: var(--green); }
+.hm .pg-text ul, .hm .pg-text ol { margin: 0 0 5px; padding: 0; list-style: none; }
+.hm .pg-text li { position: relative; padding: 5px 0 5px 32px; }
+.pg-text ul > li::before { content: '\f00c'; position: absolute; left: 4px; font-family: FontAwesome; color: var(--accent); }
 .pg-text ol { counter-reset: item; }
-.pg-text ol > li::before { counter-increment: item; content: counter(item); position: absolute; left: 4px; font-weight: 700; color: var(--green); }
-.hm .pg-text blockquote { margin: 40px 0 18px; padding: 20px 24px; border: 0; border-radius: 14px; background: var(--tint); font-family: inherit; }
+.pg-text ol > li::before { counter-increment: item; content: counter(item); position: absolute; left: 4px; font-weight: 700; color: var(--accent); }
+.hm .pg-text blockquote { margin: 25px 0 5px; padding: 20px 24px; border: 0; border-radius: 14px; background: var(--tint); font-family: inherit; }
 .pg-text blockquote::before, .pg-text blockquote::after { display: none; }
-.hm .pg-text blockquote p { margin: 0; font-size: 1.0625rem; line-height: 1.6; }
+.hm .pg-text blockquote p { margin: 0; }
 
 /* Contact card */
 .pg-contact { position: sticky; top: 120px; padding: 32px; border-radius: var(--radius); background: var(--tint); }
-.hm .pg-contact h2 { font-size: 1.6rem; }
-.hm .pg-contact ul { margin: 20px 0 28px; list-style: none; }
+.hm .pg-contact ul { margin: 14px 0 25px; list-style: none; }
 .pg-contact li { display: flex; gap: 12px; padding-block: 8px; overflow-wrap: anywhere; }
-.pg-contact li i { flex: none; width: 18px; line-height: inherit; text-align: center; color: var(--green); }
+.pg-contact li i { flex: none; width: 18px; line-height: inherit; text-align: center; color: var(--accent); }
 .pg-contact a:not(.hm-btn) { color: var(--ink); }
-.pg-contact a:not(.hm-btn):hover { color: var(--green); }
+.pg-contact a:not(.hm-btn):hover { color: var(--accent); }
 .pg-contact .hm-btn { width: 100%; }
 
 /* Job adverts separate their sections with a line: show a heading instead */
 .pg-text hr { display: none; }
-.hm .pg-text div:has(> hr) + p { margin: 44px 0 16px; font-size: 1.4rem; line-height: 1.3; }
-.pg-text a { color: var(--green); text-decoration: underline; overflow-wrap: anywhere; }
-.pg-title { margin-bottom: 28px !important; }
+.hm .pg-text div:has(> hr) + p { margin: 25px 0 5px; font-size: 20px; line-height: 1.3; }
+.pg-text a { color: var(--accent); text-decoration: underline; overflow-wrap: anywhere; }
+.pg-title { margin-bottom: 34px !important; }
 
 /* Contact card variations */
 .pg-contact--white { background: #fff; }
-.pg-contact--white p { margin: 12px 0 24px; }
+.pg-contact--white p { margin: 5px 0 20px; }
 .hm .pg-contact h3 { margin-top: 36px; }
 .hm .pg-contact .pg-links { margin: 8px 0 0; }
 
 /* Jobs */
 .hm .pg-facts { display: flex; flex-wrap: wrap; gap: 8px 24px; list-style: none; color: var(--muted); }
-.pg-facts i { width: 18px; margin-right: 8px; text-align: center; color: var(--green); }
+.pg-facts i { width: 18px; margin-right: 8px; text-align: center; color: var(--accent); }
 .hm .pg-contact .pg-facts { display: block; }
 .pg-contact .pg-facts i { margin: 0; }
 .pg-jobs { display: grid; gap: 20px; }
-.pg-job { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 32px; border: 1px solid #dde3c8; border-radius: var(--radius); transition: border-color .2s, background-color .2s; }
+.pg-job { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 32px; border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .2s, background-color .2s; }
 .pg-job:hover { border-color: var(--deep); background: var(--tint); }
 .pg-job .hm-btn { flex: none; }
-.hm .pg-job h3 { font-size: 1.5rem; }
 .pg-job h3 a { color: var(--ink); }
 .pg-job h3 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
 .pg-job h3 a:focus-visible { outline: 0; }
 .pg-job h3 a:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 3px; }
-.hm .pg-job p { margin: 6px 0 14px; }
-.pg-job--closed { background: #f7f7f3; }
+.hm .pg-job p { margin: 5px 0 10px; }
+.pg-job--closed { background: var(--tint); }
 .hm .pg-job--closed h3 a { color: var(--muted); }
 .hm .pg-closed, .hm .pg-job .pg-closed { flex: none; margin: 0; padding: 12px 20px; border-radius: 99px; background: #fbe9e7; color: #9b2c1f; font-weight: 600; line-height: 1.4; text-align: center; }
 .pg-closed i { margin-right: 8px; }
-.pg-apply { margin-top: 64px; padding-top: 56px; border-top: 1px solid #dde3c8; scroll-margin-top: 100px; }
+.pg-apply { margin-top: 64px; padding-top: 56px; border-top: 1px solid var(--line); scroll-margin-top: 100px; }
 
 /* FAQ */
-.pg-faq details { border-top: 1px solid #dde3c8; }
-.pg-faq details:last-child { border-bottom: 1px solid #dde3c8; }
-.pg-faq summary { position: relative; padding: 24px 56px 24px 0; font-size: 1.2rem; font-weight: 700; line-height: 1.4; list-style: none; cursor: pointer; }
+.pg-faq details { border-top: 1px solid var(--line); }
+.pg-faq details:last-child { border-bottom: 1px solid var(--line); }
+.pg-faq summary { position: relative; padding: 18px 56px 18px 0; font-size: 20px; font-weight: 600; line-height: 1.3; list-style: none; cursor: pointer; }
 .pg-faq summary::-webkit-details-marker { display: none; }
-.pg-faq summary:hover { color: var(--green); }
+.pg-faq summary:hover { color: var(--accent); }
 .pg-faq summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.pg-faq summary::before, .pg-faq summary::after { content: ''; position: absolute; top: 50%; right: 8px; width: 18px; height: 2px; background: var(--green); transition: transform .2s; }
+.pg-faq summary::before, .pg-faq summary::after { content: ''; position: absolute; top: 50%; right: 8px; width: 18px; height: 2px; background: var(--accent); transition: transform .2s; }
 .pg-faq summary::after { transform: rotate(90deg); }
 .pg-faq details[open] summary::after { transform: none; }
 .pg-faq .pg-text { padding: 0 56px 12px 0; }
@@ -97,6 +94,6 @@
 
 @media (max-width: 700px) {
     .pg-job { flex-direction: column; align-items: stretch; padding: 24px; }
-    .pg-faq summary { padding-right: 44px; font-size: 1.1rem; }
+    .pg-faq summary { padding-right: 44px; font-size: 18px; }
     .pg-faq .pg-text { padding-right: 0; }
 }

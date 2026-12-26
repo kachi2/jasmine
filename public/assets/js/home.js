@@ -2,17 +2,6 @@
     'use strict';
 
     $(function () {
-        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        $('.hm-hero__slides').slick({
-            fade: true,
-            arrows: false,
-            dots: true,
-            autoplay: !still,
-            autoplaySpeed: 5000,
-            speed: still ? 0 : 700
-        });
-
         const quotes = $('.hm-quotes');
 
         // "Read more" is only shown on testimonials that are cut off.

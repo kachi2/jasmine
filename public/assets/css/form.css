@@ -1,16 +1,16 @@
 /* Forms on the redesigned pages. Shared styles are in modern.css */
 
 .fm fieldset { min-width: 0; margin: 0 0 48px; padding: 0; border: 0; }
-.fm legend { float: none; width: auto; margin: 0 0 20px; padding: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; color: var(--ink); }
-.hm .fm-hint { margin: -14px 0 20px; }
+.fm legend { float: none; width: auto; margin: 0 0 20px; padding: 0; font-size: 20px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.hm .fm-hint { margin: -15px 0 20px; }
 .fm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 20px; }
 .fm-wide { grid-column: 1 / -1; }
 .fm label { display: block; margin: 0; font-weight: 600; color: var(--ink); }
 .fm label small { font-size: .9rem; font-weight: 400; color: var(--muted); }
 
-.fm input:not([type=checkbox]):not([type=radio]):not([type=hidden]), .fm textarea { display: block; width: 100%; min-height: 54px; margin-top: 8px; padding: 13px 16px; border: 1px solid #abb392; border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-weight: 400; transition: border-color .2s, box-shadow .2s; }
+.fm input:not([type=checkbox]):not([type=radio]):not([type=hidden]), .fm textarea { display: block; width: 100%; min-height: 54px; margin-top: 8px; padding: 13px 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-weight: 400; transition: border-color .2s, box-shadow .2s; }
 .fm textarea { line-height: 1.6; }
-.fm input:not([type=checkbox]):focus, .fm textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(94, 112, 49, .25); outline: 0; }
+.fm input:not([type=checkbox]):focus, .fm textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(250, 154, 0, .25); outline: 0; }
 
 /* File upload */
 .fm input[type=file] { padding: 10px; }
@@ -18,21 +18,21 @@
 
 /* Single choice */
 .fm-options { display: grid; gap: 12px; }
-.fm .fm-option { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border: 2px solid #dde3c8; border-radius: 14px; cursor: pointer; transition: border-color .2s, background-color .2s; }
+.fm .fm-option { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border: 2px solid var(--line); border-radius: 14px; cursor: pointer; transition: border-color .2s, background-color .2s; }
 .fm-option input { width: 20px; height: 20px; margin: 0; accent-color: var(--deep); }
-.fm .fm-option:hover { border-color: var(--green); }
+.fm .fm-option:hover { border-color: var(--accent); }
 .fm .fm-option:has(:checked) { border-color: var(--deep); background: var(--tint); }
 .fm .fm-option:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
 
 /* Service tiles */
 .fm-services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.fm .fm-service { position: relative; overflow: hidden; border: 2px solid #dde3c8; border-radius: 16px; background: #fff; cursor: pointer; transition: border-color .2s, background-color .2s; }
+.fm .fm-service { position: relative; overflow: hidden; border: 2px solid var(--line); border-radius: 16px; background: #fff; cursor: pointer; transition: border-color .2s, background-color .2s; }
 .fm-service img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .fm-service span { display: block; padding: 14px 16px; line-height: 1.35; }
 .fm-service input { appearance: none; position: absolute; top: 12px; right: 12px; width: 28px; height: 28px; margin: 0; border: 2px solid var(--deep); border-radius: 8px; background: #fff; cursor: pointer; }
 .fm-service input:checked { background: var(--deep); }
 .fm-service input:checked::after { content: '\f00c'; display: block; font: 15px/24px FontAwesome; text-align: center; color: #fff; }
-.fm .fm-service:hover { border-color: var(--green); }
+.fm .fm-service:hover { border-color: var(--accent); }
 .fm .fm-service:has(:checked) { border-color: var(--deep); background: var(--tint); }
 .fm .fm-service:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
 
