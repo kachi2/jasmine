@@ -18,7 +18,7 @@
                 @if ($breadcrums->title)
                     <h2 class="pg-subtitle">{{ $breadcrums->title }}</h2>
                 @endif
-                <article class="pg-text pg-text--lead">{!! \App\Support\PastedHtml::clean($pages->contents) !!}</article>
+                <article class="pg-text">{!! \App\Support\PastedHtml::clean($pages->contents) !!}</article>
             </div>
 
             @include('frontend.partials.contact-card')

@@ -13,7 +13,7 @@
                 @if ($blog->image)
                     <img class="pg-photo" src="{{ asset('images/'.$blog->image) }}" alt="">
                 @endif
-                <article class="pg-text pg-text--lead">{!! \App\Support\PastedHtml::clean($blog->contents) !!}</article>
+                <article class="pg-text">{!! \App\Support\PastedHtml::clean($blog->contents) !!}</article>
             </div>
             @include('frontend.partials.contact-card')
         </div>

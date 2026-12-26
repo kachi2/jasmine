@@ -30,7 +30,7 @@
 .hm-section--tint { background: var(--tint); }
 .hm-section--deep { background: var(--deep); color: #fff; }
 
-.hm-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
+.hm-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 36px; }
 .hm-more { flex: none; color: var(--accent); font-weight: 600; }
 .hm-more i { margin-left: 6px; transition: transform .2s; }
 .hm-more:hover { color: var(--black); }
@@ -56,7 +56,7 @@
 .hm-service img, .hm-post img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
 .hm-service:hover img, .hm-post:hover img { transform: scale(1.04); }
 .hm-service:hover h3, .hm-post:hover h3 { color: var(--accent); }
-.hm-service h3, .hm-post h3 { margin-bottom: 5px; transition: color .2s; }
+.hm .hm-service h3, .hm .hm-post h3 { margin-bottom: 5px; line-height: 1.2; transition: color .2s; }
 .hm-service p { max-width: 54ch; }
 
 .hm-services--row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -132,6 +132,10 @@
 
 @media (max-width: 991px) {
     .hm-services--row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767.98px) {
+    .hm-service__photo, .hm-post__photo { margin-bottom: 23px; }
 }
 
 @media (max-width: 700px) {

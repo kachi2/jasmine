@@ -28,7 +28,7 @@
 .hm-quote.is-open blockquote { display: block; }
 .hm-quote__more { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font-weight: 600; }
 .hm-quote__more:hover { text-decoration: underline; }
-.hm-quote figcaption { margin-top: auto; padding-top: 20px; font-size: 18px; font-weight: 600; }
+.hm-quote figcaption { margin-top: auto; padding-top: 20px; font-size: 18px; font-weight: 600; line-height: 1.3; }
 
 @media (max-width: 991px) {
     .hm-about { grid-template-columns: minmax(0, 1fr); }
