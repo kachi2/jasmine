@@ -3,7 +3,7 @@
 @section('page')
     @include('frontend.partials.page-hero', [
         'title' => $breadcrums->name,
-        'lead' => 'Send us a message, or call us during opening hours.',
+        'banner' => $breadcrums->image ?? null,
     ])
 
     <section class="hm-section">

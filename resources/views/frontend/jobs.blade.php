@@ -3,7 +3,7 @@
 @section('page')
     @include('frontend.partials.page-hero', [
         'title' => $breadcrums->name ?? 'Jobs',
-        'lead' => 'See our open roles, or send us your CV to join the team.',
+        'banner' => $breadcrums->image ?? null,
     ])
 
     <section class="hm-section">

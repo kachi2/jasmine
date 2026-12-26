@@ -3,8 +3,8 @@
 @section('page')
     @include('frontend.partials.page-hero', [
         'title' => $job->title,
-        'lead' => 'Tell us which role suits you and send us your CV.',
         'parent' => $breadcrums,
+        'banner' => $breadcrums->image ?? null,
     ])
 
     <section class="hm-section">

@@ -4,14 +4,22 @@
 @php($parent = $breadcrums instanceof \App\Models\SubMenu ? $breadcrums->menu : null)
     @include('frontend.partials.page-hero', [
         'title' => $breadcrums->name,
-        'lead' => $breadcrums->title,
-        'image' => $pages->metas,
         'parent' => $parent,
+        'faces' => true,
+        'banner' => $breadcrums->image ?? null,
     ])
 
     <section class="hm-section">
         <div class="hm-wrap pg-body">
-            <article class="pg-text pg-text--lead">{!! \App\Support\PastedHtml::clean($pages->contents) !!}</article>
+            <div>
+                @if ($pages->metas)
+                    <img class="pg-photo" src="{{ asset('images/'.$pages->metas) }}" alt="">
+                @endif
+                @if ($breadcrums->title)
+                    <h2 class="pg-subtitle">{{ $breadcrums->title }}</h2>
+                @endif
+                <article class="pg-text pg-text--lead">{!! \App\Support\PastedHtml::clean($pages->contents) !!}</article>
+            </div>
 
             @include('frontend.partials.contact-card')
         </div>

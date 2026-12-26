@@ -1,7 +1,7 @@
 @extends('layouts.modern')
 
 @section('page')
-    @include('frontend.partials.page-hero', ['title' => $breadcrums->name])
+    @include('frontend.partials.page-hero', ['title' => $breadcrums->name, 'banner' => $breadcrums->image])
 
     <section class="hm-section">
         <div class="hm-wrap">
